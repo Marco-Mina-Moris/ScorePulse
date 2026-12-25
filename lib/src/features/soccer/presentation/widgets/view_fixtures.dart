@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -91,7 +93,9 @@ class ViewLiveFixtures extends StatelessWidget {
 
     return SizedBox(
       width: context.width,
-      height: 280.height,
+      // The card's text and padding don't scale with the screen, so on shorter screens it needs
+      // at least this much height or the status badge gets cut off.
+      height: math.max(295, 280.height),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

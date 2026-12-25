@@ -87,13 +87,17 @@ class LiveFixtureCard extends StatelessWidget {
               color: AppColors.white,
               borderRadius: BorderRadius.circular(20.radius),
             ),
-            child: Text(
-              soccerFixture.statusText,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.red,
-                fontWeight: FontWeight.bold,
+            // One line, like the badge in FixtureCard: a wrapped status would not fit the card.
+            child: FittedBox(
+              child: Text(
+                soccerFixture.statusText,
+                maxLines: 1,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: AppColors.red,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
             ),
           ),
         ],
