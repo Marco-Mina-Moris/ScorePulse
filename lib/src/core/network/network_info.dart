@@ -4,6 +4,12 @@ abstract class NetworkInfo {
   Future<bool> get isConnected;
 }
 
+/// Sample data is bundled with the app, so demo builds never check for a connection.
+class SampleNetworkInfo implements NetworkInfo {
+  @override
+  Future<bool> get isConnected async => true;
+}
+
 class NetworkInfoImpl implements NetworkInfo {
   final InternetConnectionChecker connectionChecker;
 

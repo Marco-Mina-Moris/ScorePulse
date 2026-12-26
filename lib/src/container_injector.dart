@@ -7,6 +7,7 @@ import 'core/api/dio_helper.dart';
 import 'core/api/interceptors.dart';
 import 'core/network/network_info.dart';
 import 'core/theme/theme_cubit.dart';
+import 'core/utils/app_constants.dart';
 import 'features/fixture/fixture_injector.dart';
 import 'features/soccer/soccer_injector.dart';
 
@@ -23,6 +24,11 @@ void initApp(SharedPreferences prefs) {
 }
 
 void initCore() {
+  if (AppConstants.useSampleData) {
+    sl.registerLazySingleton<NetworkInfo>(() => SampleNetworkInfo());
+    return;
+  }
+
   sl.registerLazySingleton<Dio>(() => Dio());
   sl.registerLazySingleton<AppInterceptors>(() => AppInterceptors());
 
@@ -46,7 +52,7 @@ void initCore() {
       ],
     ),
   );
-  sl.registerLazySingleton<NetworkInfoImpl>(
+  sl.registerLazySingleton<NetworkInfo>(
     () => NetworkInfoImpl(connectionChecker: sl<InternetConnectionChecker>()),
   );
 }

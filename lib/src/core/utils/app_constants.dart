@@ -1,6 +1,12 @@
 class AppConstants {
   AppConstants._();
 
+  /// Demo builds use invented data and never call the score APIs:
+  /// `flutter build web --dart-define=SAMPLE_DATA=true`
+  static const useSampleData = bool.fromEnvironment('SAMPLE_DATA');
+  static const sampleClubLogo = 'sample/club/';
+  static const sampleLeagueLogo = 'sample/league/';
+
   static const defaultLeagueId = 7; // English Premier League
 
   static const List<int> availableLeagues = [
@@ -38,10 +44,12 @@ class AppConstants {
   static const baseImageUrl = 'https://imagecache.365scores.com/image/upload/';
 
   static String clubImage(String clubId, {String size = '24'}) {
+    if (useSampleData) return '$sampleClubLogo$clubId';
     return '${baseImageUrl}f_png,w_$size,h_$size,c_limit,q_auto:eco,dpr_3,d_Competitors:default1.png/v7/Competitors/$clubId';
   }
 
   static String competitionImage(int competitionId, {String size = '24'}) {
+    if (useSampleData) return '$sampleLeagueLogo$competitionId';
     return '${baseImageUrl}f_png,w_$size,h_$size,c_limit,q_auto:eco,dpr_3,d_Countries:default1.png/v7/Competitions/$competitionId';
   }
 }

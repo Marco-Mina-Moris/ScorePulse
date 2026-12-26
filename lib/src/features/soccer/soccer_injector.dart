@@ -1,6 +1,8 @@
 import 'package:score_pulse/src/container_injector.dart';
 import 'package:score_pulse/src/core/api/dio_helper.dart';
 import 'package:score_pulse/src/core/network/network_info.dart';
+import 'package:score_pulse/src/core/utils/app_constants.dart';
+import 'package:score_pulse/src/features/soccer/data/datasources/sample_soccer_data_source.dart';
 import 'package:score_pulse/src/features/soccer/data/datasources/soccer_data_source.dart';
 import 'package:score_pulse/src/features/soccer/data/repositories/soccer_repository_impl.dart';
 import 'package:score_pulse/src/features/soccer/domain/use_cases/day_fixtures_usecase.dart';
@@ -11,13 +13,16 @@ import 'package:score_pulse/src/features/soccer/presentation/cubit/soccer_cubit.
 
 
 void initSoccer() {
-  sl.registerLazySingleton<SoccerDataSourceImpl>(
-    () => SoccerDataSourceImpl(dioHelper: sl<DioHelper>()),
+  sl.registerLazySingleton<SoccerDataSource>(
+    () =>
+        AppConstants.useSampleData
+            ? SampleSoccerDataSource()
+            : SoccerDataSourceImpl(dioHelper: sl<DioHelper>()),
   );
   sl.registerLazySingleton<SoccerRepositoryImpl>(
     () => SoccerRepositoryImpl(
-      networkInfo: sl<NetworkInfoImpl>(),
-      soccerDataSource: sl<SoccerDataSourceImpl>(),
+      networkInfo: sl<NetworkInfo>(),
+      soccerDataSource: sl<SoccerDataSource>(),
     ),
   );
   sl.registerLazySingleton<CurrentRoundFixturesUseCase>(

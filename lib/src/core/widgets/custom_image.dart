@@ -1,6 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../sample/sample_crest.dart';
+import '../utils/app_constants.dart';
+
 class CustomImage extends StatelessWidget {
   const CustomImage({
     super.key,
@@ -21,6 +24,10 @@ class CustomImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppConstants.useSampleData) {
+      return SampleCrest(logo: imageUrl, width: width, height: height);
+    }
+
     final cacheWidth = width != null ? (width! * 2).toInt() : null;
     final cacheHeight = height != null ? (height! * 2).toInt() : null;
 

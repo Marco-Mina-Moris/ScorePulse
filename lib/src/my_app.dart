@@ -6,7 +6,9 @@ import '../bloc_observer.dart';
 import 'config/app_theme.dart';
 import 'config/app_route.dart';
 import 'container_injector.dart';
+import 'core/sample/sample_data_frame.dart';
 import 'core/theme/theme_cubit.dart';
+import 'core/utils/app_constants.dart';
 import 'core/utils/app_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -80,6 +82,10 @@ class _MyAppState extends State<MyApp> {
                 theme: lightTheme(),
                 darkTheme: darkTheme(),
                 themeMode: themeMode,
+                builder:
+                    AppConstants.useSampleData
+                        ? (_, child) => SampleDataFrame(child: child!)
+                        : null,
               ),
             ),
           );
