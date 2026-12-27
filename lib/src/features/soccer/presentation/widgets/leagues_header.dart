@@ -106,9 +106,9 @@ class _RectLeaguesHeaderState extends State<RectLeaguesHeader> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
+      padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 5),
       child: SizedBox(
-        height: 40.height,
+        height: 40.height + 4,
         child: Row(
           children: [
             if (widget.prefixIcon != null) ...[
@@ -119,12 +119,17 @@ class _RectLeaguesHeaderState extends State<RectLeaguesHeader> {
                   }
                   setState(() => selectedLeagueId = null);
                 },
-                child: widget.prefixIcon,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: widget.prefixIcon,
+                ),
               ),
               SizedBox(width: 5.width),
             ],
             Expanded(
               child: ListView.separated(
+                // Room for the selected card, which is drawn 5% larger and would lose its edges.
+                padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 6),
                 physics: const AlwaysScrollableScrollPhysics(),
                 shrinkWrap: true,
                 scrollDirection: Axis.horizontal,

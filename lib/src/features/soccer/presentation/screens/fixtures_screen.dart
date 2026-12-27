@@ -100,7 +100,8 @@ class _FixturesScreenState extends State<FixturesScreen> {
 
   Widget _getPrefixIcon(ThemeData theme) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10.radius),
         gradient: LinearGradient(

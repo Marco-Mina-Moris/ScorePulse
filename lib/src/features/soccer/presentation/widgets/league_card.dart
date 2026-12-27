@@ -24,7 +24,8 @@ class LeagueCard extends StatelessWidget {
     return Transform.scale(
       scale: isSelected ? 1.05 : 1.0, // Slightly scale up when selected
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+        // No vertical padding: the card's height shrinks with the screen and the name's doesn't, so padding cuts it off.
+        padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.radius),
           gradient: isSelected ? AppColors.redGradient : null,
@@ -56,7 +57,7 @@ class LeagueCard extends StatelessWidget {
           children: [
             CustomImage(
               width: 40.radius,
-              height: 40.radius,
+              height: 18.radius,
               imageUrl: league.logo,
             ),
             SizedBox(width: 5.width),
