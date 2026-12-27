@@ -25,6 +25,13 @@ class _SoccerScreenState extends State<SoccerScreen> {
   @override
   void initState() {
     super.initState();
+    // The cubit is shared with the Fixtures and Standings tabs, so coming back here its last state is
+    // usually theirs and Home would have nothing to show. On first launch the fixtures are already loading.
+    final cubit = context.read<SoccerCubit>();
+    if (cubit.state is SoccerTodayFixturesLoading) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => cubit.getFixturesForDate(),
+    );
   }
 
   void _activateTimerFetching() {
